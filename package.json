@@ -1,0 +1,49 @@
+{
+  "name": "tailwind-fluid-size",
+  "version": "1.0.0",
+  "description": "Sistema de tipografía fluida 100% personalizable con CSS Variables para Tailwind CSS 4",
+  "main": "index.css",
+  "style": "index.css",
+  "files": [
+    "index.css",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "echo \"No tests yet\" && exit 0"
+  },
+  "keywords": [
+    "tailwindcss",
+    "tailwind",
+    "typography",
+    "fluid",
+    "responsive",
+    "clamp",
+    "css-variables",
+    "font-size",
+    "fluid-typography",
+    "responsive-typography",
+    "css",
+    "design-system"
+  ],
+  "author": {
+    "name": "Thanatos ArtCoder",
+    "email": "roibert.penaloza@commodo.co",
+    "url": "https://github.com/thanatosartcoder"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/thanatosartcoder/tailwind-fluid-size.git"
+  },
+  "bugs": {
+    "url": "https://github.com/thanatosartcoder/tailwind-fluid-size/issues"
+  },
+  "homepage": "https://github.com/thanatosartcoder/tailwind-fluid-size#readme",
+  "peerDependencies": {
+    "tailwindcss": "^4.0.0"
+  },
+  "engines": {
+    "node": ">=16.0.0"
+  }
+}

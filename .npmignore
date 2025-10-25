@@ -1,0 +1,15 @@
+*.log
+.git
+.gitignore
+node_modules/
+.DS_Store
+test/
+tests/
+examples/
+docs/
+*.html
+.vscode/
+.idea/
+*.tgz
+coverage/
+.nyc_output/

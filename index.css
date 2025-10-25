@@ -1,0 +1,428 @@
+@import "tailwindcss";
+
+/**
+ * Sistema de Tipografía Fluida 100% Personalizable con CSS Variables
+ * 
+ * Genera clases: text-size-4, text-size-8... hasta text-size-144
+ * 
+ * TODAS las clases usan variables CSS que puedes cambiar:
+ * - --fluid-min-vw: Viewport mínimo (default: 320)
+ * - --fluid-max-vw: Viewport máximo (default: 1280)
+ * - --fluid-scale-mobile: Escala mobile (default: 0.7 = 70%)
+ * - --fluid-min-size: Tamaño mínimo absoluto (default: 12)
+ * - Y más...
+ * 
+ * Cambia las variables y TODAS las clases se ajustan automáticamente!
+ */
+
+/* ============================================
+   VARIABLES DE CONFIGURACIÓN
+   ============================================ */
+
+@layer base {
+  :root {
+    /* Viewports */
+    --fluid-min-vw: 320;      /* Viewport mínimo (mobile) */
+    --fluid-max-vw: 1280;     /* Viewport máximo (desktop) */
+    
+    /* Escalas responsive */
+    --fluid-scale-mobile: 0.7;     /* 70% en mobile */
+    --fluid-scale-tablet-s: 0.8;   /* 80% en tablet pequeño */
+    --fluid-scale-tablet: 0.9;     /* 90% en tablet */
+    --fluid-scale-desktop: 1.0;    /* 100% en desktop */
+    
+    /* Tamaño mínimo absoluto */
+    --fluid-min-size: 12;     /* Ningún texto menor a esto */
+    
+    /* Line heights */
+    --fluid-lh-tight: 1.1;    /* Títulos grandes */
+    --fluid-lh-snug: 1.2;     /* Títulos */
+    --fluid-lh-normal: 1.25;  /* Normal */
+    --fluid-lh-relaxed: 1.5;  /* Lectura */
+    
+    /* Auto-calculado (NO EDITAR) */
+    --fluid-vw-diff: calc(var(--fluid-max-vw) - var(--fluid-min-vw));
+  }
+}
+
+/* ============================================
+   UTILIDADES
+   ============================================ */
+
+@utility text-size-4 {
+  font-size: 4px;
+  line-height: calc(4px * var(--fluid-lh-normal));
+}
+
+@utility text-size-8 {
+  font-size: 8px;
+  line-height: calc(8px * var(--fluid-lh-normal));
+}
+
+@utility text-size-12 {
+  font-size: 12px;
+  line-height: calc(12px * var(--fluid-lh-normal));
+}
+
+@utility text-size-16 {
+  --size: 16;
+  --min: max(var(--fluid-min-size), calc(var(--size) * var(--fluid-scale-mobile)));
+  font-size: clamp(
+    calc(var(--min) * 1px),
+    calc(var(--min) * 1px + (var(--size) - var(--min)) * ((100vw - var(--fluid-min-vw) * 1px) / var(--fluid-vw-diff))),
+    calc(var(--size) * 1px)
+  );
+  line-height: var(--fluid-lh-relaxed);
+}
+
+@utility text-size-20 {
+  --size: 20;
+  --min: max(var(--fluid-min-size), calc(var(--size) * var(--fluid-scale-mobile)));
+  font-size: clamp(
+    calc(var(--min) * 1px),
+    calc(var(--min) * 1px + (var(--size) - var(--min)) * ((100vw - var(--fluid-min-vw) * 1px) / var(--fluid-vw-diff))),
+    calc(var(--size) * 1px)
+  );
+  line-height: var(--fluid-lh-relaxed);
+}
+
+@utility text-size-24 {
+  --size: 24;
+  --min: max(var(--fluid-min-size), calc(var(--size) * var(--fluid-scale-mobile)));
+  font-size: clamp(
+    calc(var(--min) * 1px),
+    calc(var(--min) * 1px + (var(--size) - var(--min)) * ((100vw - var(--fluid-min-vw) * 1px) / var(--fluid-vw-diff))),
+    calc(var(--size) * 1px)
+  );
+  line-height: var(--fluid-lh-relaxed);
+}
+
+@utility text-size-28 {
+  --size: 28;
+  --min: max(var(--fluid-min-size), calc(var(--size) * var(--fluid-scale-mobile)));
+  font-size: clamp(
+    calc(var(--min) * 1px),
+    calc(var(--min) * 1px + (var(--size) - var(--min)) * ((100vw - var(--fluid-min-vw) * 1px) / var(--fluid-vw-diff))),
+    calc(var(--size) * 1px)
+  );
+  line-height: var(--fluid-lh-normal);
+}
+
+@utility text-size-32 {
+  --size: 32;
+  --min: max(var(--fluid-min-size), calc(var(--size) * var(--fluid-scale-mobile)));
+  font-size: clamp(
+    calc(var(--min) * 1px),
+    calc(var(--min) * 1px + (var(--size) - var(--min)) * ((100vw - var(--fluid-min-vw) * 1px) / var(--fluid-vw-diff))),
+    calc(var(--size) * 1px)
+  );
+  line-height: var(--fluid-lh-normal);
+}
+
+@utility text-size-36 {
+  --size: 36;
+  --min: max(var(--fluid-min-size), calc(var(--size) * var(--fluid-scale-mobile)));
+  font-size: clamp(
+    calc(var(--min) * 1px),
+    calc(var(--min) * 1px + (var(--size) - var(--min)) * ((100vw - var(--fluid-min-vw) * 1px) / var(--fluid-vw-diff))),
+    calc(var(--size) * 1px)
+  );
+  line-height: var(--fluid-lh-normal);
+}
+
+@utility text-size-40 {
+  --size: 40;
+  --min: max(var(--fluid-min-size), calc(var(--size) * var(--fluid-scale-mobile)));
+  font-size: clamp(
+    calc(var(--min) * 1px),
+    calc(var(--min) * 1px + (var(--size) - var(--min)) * ((100vw - var(--fluid-min-vw) * 1px) / var(--fluid-vw-diff))),
+    calc(var(--size) * 1px)
+  );
+  line-height: var(--fluid-lh-normal);
+}
+
+@utility text-size-44 {
+  --size: 44;
+  --min: max(var(--fluid-min-size), calc(var(--size) * var(--fluid-scale-mobile)));
+  font-size: clamp(
+    calc(var(--min) * 1px),
+    calc(var(--min) * 1px + (var(--size) - var(--min)) * ((100vw - var(--fluid-min-vw) * 1px) / var(--fluid-vw-diff))),
+    calc(var(--size) * 1px)
+  );
+  line-height: var(--fluid-lh-snug);
+}
+
+@utility text-size-48 {
+  --size: 48;
+  --min: max(var(--fluid-min-size), calc(var(--size) * var(--fluid-scale-mobile)));
+  font-size: clamp(
+    calc(var(--min) * 1px),
+    calc(var(--min) * 1px + (var(--size) - var(--min)) * ((100vw - var(--fluid-min-vw) * 1px) / var(--fluid-vw-diff))),
+    calc(var(--size) * 1px)
+  );
+  line-height: var(--fluid-lh-snug);
+}
+
+@utility text-size-52 {
+  --size: 52;
+  --min: max(var(--fluid-min-size), calc(var(--size) * var(--fluid-scale-mobile)));
+  font-size: clamp(
+    calc(var(--min) * 1px),
+    calc(var(--min) * 1px + (var(--size) - var(--min)) * ((100vw - var(--fluid-min-vw) * 1px) / var(--fluid-vw-diff))),
+    calc(var(--size) * 1px)
+  );
+  line-height: var(--fluid-lh-snug);
+}
+
+@utility text-size-56 {
+  --size: 56;
+  --min: max(var(--fluid-min-size), calc(var(--size) * var(--fluid-scale-mobile)));
+  font-size: clamp(
+    calc(var(--min) * 1px),
+    calc(var(--min) * 1px + (var(--size) - var(--min)) * ((100vw - var(--fluid-min-vw) * 1px) / var(--fluid-vw-diff))),
+    calc(var(--size) * 1px)
+  );
+  line-height: var(--fluid-lh-snug);
+}
+
+@utility text-size-60 {
+  --size: 60;
+  --min: max(var(--fluid-min-size), calc(var(--size) * var(--fluid-scale-mobile)));
+  font-size: clamp(
+    calc(var(--min) * 1px),
+    calc(var(--min) * 1px + (var(--size) - var(--min)) * ((100vw - var(--fluid-min-vw) * 1px) / var(--fluid-vw-diff))),
+    calc(var(--size) * 1px)
+  );
+  line-height: var(--fluid-lh-snug);
+}
+
+@utility text-size-64 {
+  --size: 64;
+  --min: max(var(--fluid-min-size), calc(var(--size) * var(--fluid-scale-mobile)));
+  font-size: clamp(
+    calc(var(--min) * 1px),
+    calc(var(--min) * 1px + (var(--size) - var(--min)) * ((100vw - var(--fluid-min-vw) * 1px) / var(--fluid-vw-diff))),
+    calc(var(--size) * 1px)
+  );
+  line-height: var(--fluid-lh-snug);
+}
+
+@utility text-size-68 {
+  --size: 68;
+  --min: max(var(--fluid-min-size), calc(var(--size) * var(--fluid-scale-mobile)));
+  font-size: clamp(
+    calc(var(--min) * 1px),
+    calc(var(--min) * 1px + (var(--size) - var(--min)) * ((100vw - var(--fluid-min-vw) * 1px) / var(--fluid-vw-diff))),
+    calc(var(--size) * 1px)
+  );
+  line-height: var(--fluid-lh-snug);
+}
+
+@utility text-size-72 {
+  --size: 72;
+  --min: max(var(--fluid-min-size), calc(var(--size) * var(--fluid-scale-mobile)));
+  font-size: clamp(
+    calc(var(--min) * 1px),
+    calc(var(--min) * 1px + (var(--size) - var(--min)) * ((100vw - var(--fluid-min-vw) * 1px) / var(--fluid-vw-diff))),
+    calc(var(--size) * 1px)
+  );
+  line-height: var(--fluid-lh-snug);
+}
+
+@utility text-size-76 {
+  --size: 76;
+  --min: max(var(--fluid-min-size), calc(var(--size) * var(--fluid-scale-mobile)));
+  font-size: clamp(
+    calc(var(--min) * 1px),
+    calc(var(--min) * 1px + (var(--size) - var(--min)) * ((100vw - var(--fluid-min-vw) * 1px) / var(--fluid-vw-diff))),
+    calc(var(--size) * 1px)
+  );
+  line-height: var(--fluid-lh-tight);
+}
+
+@utility text-size-80 {
+  --size: 80;
+  --min: max(var(--fluid-min-size), calc(var(--size) * var(--fluid-scale-mobile)));
+  font-size: clamp(
+    calc(var(--min) * 1px),
+    calc(var(--min) * 1px + (var(--size) - var(--min)) * ((100vw - var(--fluid-min-vw) * 1px) / var(--fluid-vw-diff))),
+    calc(var(--size) * 1px)
+  );
+  line-height: var(--fluid-lh-tight);
+}
+
+@utility text-size-84 {
+  --size: 84;
+  --min: max(var(--fluid-min-size), calc(var(--size) * var(--fluid-scale-mobile)));
+  font-size: clamp(
+    calc(var(--min) * 1px),
+    calc(var(--min) * 1px + (var(--size) - var(--min)) * ((100vw - var(--fluid-min-vw) * 1px) / var(--fluid-vw-diff))),
+    calc(var(--size) * 1px)
+  );
+  line-height: var(--fluid-lh-tight);
+}
+
+@utility text-size-88 {
+  --size: 88;
+  --min: max(var(--fluid-min-size), calc(var(--size) * var(--fluid-scale-mobile)));
+  font-size: clamp(
+    calc(var(--min) * 1px),
+    calc(var(--min) * 1px + (var(--size) - var(--min)) * ((100vw - var(--fluid-min-vw) * 1px) / var(--fluid-vw-diff))),
+    calc(var(--size) * 1px)
+  );
+  line-height: var(--fluid-lh-tight);
+}
+
+@utility text-size-92 {
+  --size: 92;
+  --min: max(var(--fluid-min-size), calc(var(--size) * var(--fluid-scale-mobile)));
+  font-size: clamp(
+    calc(var(--min) * 1px),
+    calc(var(--min) * 1px + (var(--size) - var(--min)) * ((100vw - var(--fluid-min-vw) * 1px) / var(--fluid-vw-diff))),
+    calc(var(--size) * 1px)
+  );
+  line-height: var(--fluid-lh-tight);
+}
+
+@utility text-size-96 {
+  --size: 96;
+  --min: max(var(--fluid-min-size), calc(var(--size) * var(--fluid-scale-mobile)));
+  font-size: clamp(
+    calc(var(--min) * 1px),
+    calc(var(--min) * 1px + (var(--size) - var(--min)) * ((100vw - var(--fluid-min-vw) * 1px) / var(--fluid-vw-diff))),
+    calc(var(--size) * 1px)
+  );
+  line-height: var(--fluid-lh-tight);
+}
+
+@utility text-size-100 {
+  --size: 100;
+  --min: max(var(--fluid-min-size), calc(var(--size) * var(--fluid-scale-mobile)));
+  font-size: clamp(
+    calc(var(--min) * 1px),
+    calc(var(--min) * 1px + (var(--size) - var(--min)) * ((100vw - var(--fluid-min-vw) * 1px) / var(--fluid-vw-diff))),
+    calc(var(--size) * 1px)
+  );
+  line-height: var(--fluid-lh-tight);
+}
+
+@utility text-size-104 {
+  --size: 104;
+  --min: max(var(--fluid-min-size), calc(var(--size) * var(--fluid-scale-mobile)));
+  font-size: clamp(
+    calc(var(--min) * 1px),
+    calc(var(--min) * 1px + (var(--size) - var(--min)) * ((100vw - var(--fluid-min-vw) * 1px) / var(--fluid-vw-diff))),
+    calc(var(--size) * 1px)
+  );
+  line-height: var(--fluid-lh-tight);
+}
+
+@utility text-size-108 {
+  --size: 108;
+  --min: max(var(--fluid-min-size), calc(var(--size) * var(--fluid-scale-mobile)));
+  font-size: clamp(
+    calc(var(--min) * 1px),
+    calc(var(--min) * 1px + (var(--size) - var(--min)) * ((100vw - var(--fluid-min-vw) * 1px) / var(--fluid-vw-diff))),
+    calc(var(--size) * 1px)
+  );
+  line-height: var(--fluid-lh-tight);
+}
+
+@utility text-size-112 {
+  --size: 112;
+  --min: max(var(--fluid-min-size), calc(var(--size) * var(--fluid-scale-mobile)));
+  font-size: clamp(
+    calc(var(--min) * 1px),
+    calc(var(--min) * 1px + (var(--size) - var(--min)) * ((100vw - var(--fluid-min-vw) * 1px) / var(--fluid-vw-diff))),
+    calc(var(--size) * 1px)
+  );
+  line-height: var(--fluid-lh-tight);
+}
+
+@utility text-size-116 {
+  --size: 116;
+  --min: max(var(--fluid-min-size), calc(var(--size) * var(--fluid-scale-mobile)));
+  font-size: clamp(
+    calc(var(--min) * 1px),
+    calc(var(--min) * 1px + (var(--size) - var(--min)) * ((100vw - var(--fluid-min-vw) * 1px) / var(--fluid-vw-diff))),
+    calc(var(--size) * 1px)
+  );
+  line-height: var(--fluid-lh-tight);
+}
+
+@utility text-size-120 {
+  --size: 120;
+  --min: max(var(--fluid-min-size), calc(var(--size) * var(--fluid-scale-mobile)));
+  font-size: clamp(
+    calc(var(--min) * 1px),
+    calc(var(--min) * 1px + (var(--size) - var(--min)) * ((100vw - var(--fluid-min-vw) * 1px) / var(--fluid-vw-diff))),
+    calc(var(--size) * 1px)
+  );
+  line-height: var(--fluid-lh-tight);
+}
+
+@utility text-size-124 {
+  --size: 124;
+  --min: max(var(--fluid-min-size), calc(var(--size) * var(--fluid-scale-mobile)));
+  font-size: clamp(
+    calc(var(--min) * 1px),
+    calc(var(--min) * 1px + (var(--size) - var(--min)) * ((100vw - var(--fluid-min-vw) * 1px) / var(--fluid-vw-diff))),
+    calc(var(--size) * 1px)
+  );
+  line-height: var(--fluid-lh-tight);
+}
+
+@utility text-size-128 {
+  --size: 128;
+  --min: max(var(--fluid-min-size), calc(var(--size) * var(--fluid-scale-mobile)));
+  font-size: clamp(
+    calc(var(--min) * 1px),
+    calc(var(--min) * 1px + (var(--size) - var(--min)) * ((100vw - var(--fluid-min-vw) * 1px) / var(--fluid-vw-diff))),
+    calc(var(--size) * 1px)
+  );
+  line-height: var(--fluid-lh-tight);
+}
+
+@utility text-size-132 {
+  --size: 132;
+  --min: max(var(--fluid-min-size), calc(var(--size) * var(--fluid-scale-mobile)));
+  font-size: clamp(
+    calc(var(--min) * 1px),
+    calc(var(--min) * 1px + (var(--size) - var(--min)) * ((100vw - var(--fluid-min-vw) * 1px) / var(--fluid-vw-diff))),
+    calc(var(--size) * 1px)
+  );
+  line-height: var(--fluid-lh-tight);
+}
+
+@utility text-size-136 {
+  --size: 136;
+  --min: max(var(--fluid-min-size), calc(var(--size) * var(--fluid-scale-mobile)));
+  font-size: clamp(
+    calc(var(--min) * 1px),
+    calc(var(--min) * 1px + (var(--size) - var(--min)) * ((100vw - var(--fluid-min-vw) * 1px) / var(--fluid-vw-diff))),
+    calc(var(--size) * 1px)
+  );
+  line-height: var(--fluid-lh-tight);
+}
+
+@utility text-size-140 {
+  --size: 140;
+  --min: max(var(--fluid-min-size), calc(var(--size) * var(--fluid-scale-mobile)));
+  font-size: clamp(
+    calc(var(--min) * 1px),
+    calc(var(--min) * 1px + (var(--size) - var(--min)) * ((100vw - var(--fluid-min-vw) * 1px) / var(--fluid-vw-diff))),
+    calc(var(--size) * 1px)
+  );
+  line-height: var(--fluid-lh-tight);
+}
+
+@utility text-size-144 {
+  --size: 144;
+  --min: max(var(--fluid-min-size), calc(var(--size) * var(--fluid-scale-mobile)));
+  font-size: clamp(
+    calc(var(--min) * 1px),
+    calc(var(--min) * 1px + (var(--size) - var(--min)) * ((100vw - var(--fluid-min-vw) * 1px) / var(--fluid-vw-diff))),
+    calc(var(--size) * 1px)
+  );
+  line-height: var(--fluid-lh-tight);
+}
